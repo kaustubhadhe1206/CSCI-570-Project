@@ -139,7 +139,7 @@ public class Basic {
 
     public static void main(String[] args) {
 
-        String filePath = "CSCI570_Project_Minimum/CSCI570_Project_Minimum_Jul_14/SampleTestCases/input4.txt";
+        String filePath = "CSCI570_Project_Minimum/CSCI570_Project_Minimum_Jul_14/SampleTestCases/input2.txt";
 
         String s1 = "";
         String s2 = "";

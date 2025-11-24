@@ -1,0 +1,40 @@
+Main purpose of mem efficient algorithm: reduce mem needed from O(mn) to O(m+n) where m and n is the length of strings 1 and 2 respectively
+
+Original algorithm (DP):
+    DP Approach
+    Creates a full (n+1)*(m+1) matrix/table
+    Recurrence formula to fill table:  
+        OPT(i,j) = min( 
+            OPT(i-1,j-1) + alpha(xi yj),   => algining x and y
+            OPT(i-1,j) + delta,   => xm not matched
+            OPT(i,j-1) + delta   => yn not matched
+        )
+    Top down pass: checks three neighbors to decide 'where came from'
+        This step requires the 'whole matrix' hence the O(nm) cost
+
+
+Mem efficient algorithm (DP + divde and conquer):
+    **To compute column i, only need column i-1 (or the row right before if solving 'row wise') => O(m) or O(n) time only
+    Allows us to calculate max similarity, but can't construct the algignment path (top down pass)
+    Uses DP + divide and conquer
+
+Mem efficient algorithm overview/pseudocode:
+    Compute similarity score but only keep the needed row/column when computing (throw away not needed matrix/table data to save mem)
+    To reconstruct the alginment:
+        Div: Split first string (string A) into two halves
+        DP forward: Compute alginment score for A first half and B (store only last column for each row) => gives alignment cost for first 1/2 of A with every substring in B
+        DP backward: Compute alignment score for A second half reversed and B reversed (also only storing last column for each row) => gives alignment cost for second 1/2 of A with every substring in B
+        Conquer: finding best split point in B (relative to 1/2 split of A) -- for each possible row j in B, calculate: TotalCost[j] = Score_left[j] + Score_right[|B|-j] => then find j that gives min total cost
+        Conquer continued: have now divided alignment problem into two smaller subproblems:
+            Align(A[0:n/2], B[0:j])
+            Align(A[n/2:n], B[j:m])
+            Recursion stops when: one of the strings is length 1 or 0... then we do normal alignment (i.e. insert gap or align two letters)
+
+Additional Notes:
+    XL (X left half) and Y matrix with XL on horizontal and Y on vertical axis
+    top right element in this matrix represents similarity between XL and all of y
+    bottom right element represents similarity between XL and none of y
+    Any row k, rightmost element represents similarity between XL and y1...yk
+
+    XRr (X right half, reversed) on horizontal axis vs Yr (Y reversed) on vertical axis
+    similar structure to described above
